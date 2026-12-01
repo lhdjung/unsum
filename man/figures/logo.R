@@ -220,7 +220,9 @@ svg <- c(
   "</svg>"
 )
 
-# Write logo to disk
+# Write logo to disk: logo.png at the size of usethis::use_logo(), which ships
+# with the package, and logo-large.png for print, which .Rbuildignore keeps out
 svg_path <- tempfile(fileext = ".svg")
 writeLines(svg, svg_path)
-rsvg::rsvg_png(svg_path, "man/figures/logo.png", width = 1040)
+rsvg::rsvg_png(svg_path, "man/figures/logo.png", width = 240)
+rsvg::rsvg_png(svg_path, "man/figures/logo-large.png", width = 1040)
