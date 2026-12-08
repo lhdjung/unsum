@@ -9,7 +9,11 @@
 #'
 #'   `horns_uniform()` computes the value that `horns()` would return for a
 #'   uniform distribution within given scale limits. This can be useful as a
-#'   point of reference for `horns()`.
+#'   point of reference for `horns()`, but not as a limit for the shape: the
+#'   highest horns index of a single-peaked sample depends on the mean, and it
+#'   equals the uniform value only at a few means, such as the scale's
+#'   midpoint. For that limit, see `single_peak_ceiling` and
+#'   `beyond_single_peak` in `metrics_horns`.
 #'
 #'   These two functions correspond to the `horns` column of `results` and the
 #'   `uniform` column of `metrics_horns` in [`closure_generate()`]'s output.
