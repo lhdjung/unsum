@@ -36,7 +36,11 @@ none in between.
 
 \code{horns_uniform()} computes the value that \code{horns()} would return for a
 uniform distribution within given scale limits. This can be useful as a
-point of reference for \code{horns()}.
+point of reference for \code{horns()}, but not as a limit for the shape: the
+highest horns index of a single-peaked sample depends on the mean, and it
+equals the uniform value only at a few means, such as the scale's
+midpoint. For that limit, see \code{single_peak_ceiling} and
+\code{beyond_single_peak} in \code{metrics_horns}.
 
 These two functions correspond to the \code{horns} column of \code{results} and the
 \code{uniform} column of \code{metrics_horns} in \code{\link[=closure_generate]{closure_generate()}}'s output.

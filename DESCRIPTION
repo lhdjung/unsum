@@ -1,6 +1,6 @@
 Package: unsum
 Title: Reconstruct Raw Data from Summary Statistics
-Version: 0.3.0
+Version: 0.3.0.9000
 Authors@R: c(
     person("Lukas", "Jung", , "jung-lukas@gmx.net", role = c("aut", "cre")),
     person("Nathanael", "Larigaldie", role = "ctb")
@@ -55,7 +55,7 @@ Collate:
     'standalone-new-wrapper.R'
     'zzz.R'
 Config/rextendr/version: 0.4.2.9000
-SystemRequirements: Cargo (Rust's package manager), rustc
+SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.82)
 URL: https://github.com/lhdjung/unsum, https://lhdjung.github.io/unsum/
 BugReports: https://github.com/lhdjung/unsum/issues
 Suggests:
