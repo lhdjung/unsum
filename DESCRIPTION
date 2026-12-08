@@ -55,7 +55,7 @@ Collate:
     'standalone-new-wrapper.R'
     'zzz.R'
 Config/rextendr/version: 0.4.2.9000
-SystemRequirements: Cargo (Rust's package manager), rustc
+SystemRequirements: Cargo (Rust's package manager), rustc (>= 1.82)
 URL: https://github.com/lhdjung/unsum, https://lhdjung.github.io/unsum/
 BugReports: https://github.com/lhdjung/unsum/issues
 Suggests:
