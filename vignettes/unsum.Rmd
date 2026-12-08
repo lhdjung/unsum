@@ -66,7 +66,7 @@ data
 
     -   `mean` is the average horns index across all samples. The reference value `uniform` shows which value `mean` would have if the mean sample was uniformly distributed. This is 0.5 because of the 1-5 scale. See `horns()` for more details.
 
-    -   The actual `mean` horns index is 0.79, which is a high degree of variability even in the abstract. In practice, 0.79 might be extremely high compared to theoretical expectations: if the sample should have a roughly normal shape, even the hypothetical 0.5 uniform value would be surprisingly high, let alone the 0.79 actual value.
+    -   The actual `mean` horns index is 0.79, which is a high degree of variability even in the abstract. `uniform` is a rough point of reference, not a limit for the shape: the most that a single-peaked sample can reach depends on the mean, and it only equals `uniform` at a few means, such as the midpoint of the scale. The limit for any mean is `single_peak_ceiling`, 0.5625 on a 1-5 scale. `beyond_single_peak` takes the reported mean and sample size into account, too. It is `TRUE` here: no single-peaked sample has these statistics, so if they are correct, the original data had a dip.
 
     -   The remaining statistics provide some clues about the variability among horns values. More on this below.
 
