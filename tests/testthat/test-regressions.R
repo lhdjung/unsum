@@ -176,3 +176,16 @@ test_that("an error raised inside a data mask names the export and ends", {
     call_on(\(e) e$call) |>
     expect_identical(quote(closure_count_all("3.0", s, 10, 1, 5)))
 })
+
+
+test_that("SPRITE calls statistics inconsistent only when it proved it", {
+  # No sample on 1-5 has an SD of 3. SPRITE proves that before searching, as
+  # CLOSURE would, so it can say what CLOSURE says. It used to say only that
+  # it found nothing.
+  expect_warning(
+    data <- sprite_generate("3.0", "3.0", 10, 1, 5, items_averaged = 1),
+    "internally inconsistent"
+  )
+  expect_true(data$modality_summary$exhaustive)
+  expect_equal(nrow(data$results), 0)
+})
