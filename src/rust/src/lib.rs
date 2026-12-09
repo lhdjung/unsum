@@ -3,6 +3,7 @@ use closure_core::{
     closure_count, closure_count_details, closure_parallel, closure_parallel_streaming, sprite_parallel,
     sprite_parallel_streaming, FrequencyDist, ModalityCounts, ModalityPairs, OutputFormat,
     ProminenceThresholds, RestrictionsMinimum, RestrictionsOption, ResultListFromMeanSdN, StreamingConfig,
+    Summary,
 };
 /// This is part of unsum, an R package that uses extendr for Rust integration
 use extendr_api::prelude::*;
@@ -243,7 +244,7 @@ fn parse_restrict_min(robj: &Robj) -> Result<RestrictionsOption> {
     // Check if it's a special string "default"
     if let Some(s) = robj.as_str() {
         if s == "default" {
-            return Ok(RestrictionsOption::Default);
+            return Ok(RestrictionsOption::RangeObserved);
         }
     }
 
@@ -355,7 +356,7 @@ fn count_closure_combinations(
 ) -> Robj {
     // Invalid input is an error, not a count of 0; report it the way
     // `create_combinations()` does.
-    match closure_count(
+    match closure_count(Summary {
         mean,
         sd,
         n,
@@ -363,7 +364,7 @@ fn count_closure_combinations(
         scale_max,
         rounding_error_mean,
         rounding_error_sd,
-    ) {
+    }) {
         Ok(count) => Robj::from(count),
         Err(e) => Robj::from(format!("CLOSURE error: {}", e)),
     }
@@ -383,7 +384,7 @@ fn count_closure_details(
     rounding_error_mean: f64,
     rounding_error_sd: f64,
 ) -> Robj {
-    let details = match closure_count_details(
+    let details = match closure_count_details(Summary {
         mean,
         sd,
         n,
@@ -391,7 +392,7 @@ fn count_closure_details(
         scale_max,
         rounding_error_mean,
         rounding_error_sd,
-    ) {
+    }) {
         Ok(details) => details,
         Err(e) => return Robj::from(format!("CLOSURE error: {}", e)),
     };
@@ -447,6 +448,15 @@ fn create_combinations(
     prominence_band: Vec<f64>,
 ) -> Robj {
     let technique_upper = technique.to_uppercase();
+    let summary = Summary {
+        mean,
+        sd,
+        n,
+        scale_min,
+        scale_max,
+        rounding_error_mean,
+        rounding_error_sd,
+    };
 
     // The shape cutoffs; closure-core checks that they are fractions of `n`
     let prominence = Some(ProminenceThresholds {
@@ -496,27 +506,14 @@ fn create_combinations(
         // Use streaming mode - writes directly to disk without keeping results in memory
         let result = if technique_upper == "CLOSURE" {
             closure_parallel_streaming(
-                mean,
-                sd,
-                n,
-                scale_min,
-                scale_max,
-                rounding_error_mean,
-                rounding_error_sd,
-                items_val,
+                summary,
                 streaming_config,
                 stop_after,
                 prominence.clone(),
             )
         } else {
             sprite_parallel_streaming(
-                mean,
-                sd,
-                n,
-                scale_min,
-                scale_max,
-                rounding_error_mean,
-                rounding_error_sd,
+                summary,
                 items_val,
                 restrict_exact_parsed,
                 restrict_min_parsed,
@@ -545,27 +542,14 @@ fn create_combinations(
     // Default mode: use parallel without writing to disk
     let results = if technique_upper == "CLOSURE" {
         closure_parallel(
-            mean,
-            sd,
-            n,
-            scale_min,
-            scale_max,
-            rounding_error_mean,
-            rounding_error_sd,
-            items_val,
+            summary,
             None, // No parquet config - just return results in memory
             stop_after,
             prominence.clone(),
         )
     } else {
         sprite_parallel(
-            mean,
-            sd,
-            n,
-            scale_min,
-            scale_max,
-            rounding_error_mean,
-            rounding_error_sd,
+            summary,
             items_val,
             restrict_exact_parsed,
             restrict_min_parsed,

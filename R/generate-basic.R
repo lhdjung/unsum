@@ -321,15 +321,16 @@ generate_from_mean_sd_n <- function(
   # By default, raise a warning if no results were found. If some were found but
   # more had been requested via `stop_after`, raise a different warning.
   if (n_samples_all == 0) {
-    # CLOSURE is exhaustive, other techniques might not be
-    msg_after <- switch(
-      technique,
-      "CLOSURE" = c(
+    # CLOSURE is exhaustive. SPRITE is only when it proved up front that no
+    # sample exists, which in memory mode `modality_summary` says.
+    proven_empty <- technique == "CLOSURE" ||
+      isTRUE(out$modality_summary$exhaustive)
+    msg_after <- if (proven_empty) {
+      c(
         "x" = "Summary statistics are internally inconsistent.",
         "x" = "These numbers cannot describe the same sample."
-      ),
-      NULL
-    )
+      )
+    }
     cli::cli_warn(c(
       "{technique} found no samples compatible with these inputs.",
       msg_after
