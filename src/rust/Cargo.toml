@@ -16,8 +16,10 @@ extendr-api = '0.9'
 [profile.release]
 lto = "fat"
 
-# Optimize dependencies, like closure-core and its Parquet writer, even in
-# debug builds such as devtools::load_all(): unoptimized, they run about 15
-# times slower. unsum's own crate stays a debug build.
-[profile.dev.package."*"]
+# Optimize debug builds, such as devtools::load_all(), which are otherwise far
+# slower: closure-core and its Parquet writer about 15 times, and unsum's own
+# copying of samples into R about 10 times. Overflow checks and debug
+# assertions stay on. CRAN never makes a debug build, so this does not affect
+# it.
+[profile.dev]
 opt-level = 3
