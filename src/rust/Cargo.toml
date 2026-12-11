@@ -15,3 +15,9 @@ extendr-api = '0.9'
 
 [profile.release]
 lto = "fat"
+
+# Optimize dependencies, like closure-core and its Parquet writer, even in
+# debug builds such as devtools::load_all(): unoptimized, they run about 15
+# times slower. unsum's own crate stays a debug build.
+[profile.dev.package."*"]
+opt-level = 3
