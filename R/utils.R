@@ -381,7 +381,7 @@ check_generator_output <- function(
     )
 
     # Contradictory data
-    if (reading_class == "stats_only" && any(names(data) == "results")) {
+    if (reading_class == "stats_only" && length(data$results) > 0L) {
       abort_in_export(
         "Cannot hold \"results\" tibble because reading function \
         was called with `include == \"stats_only\"`."
@@ -962,6 +962,12 @@ results_counts <- function(data) {
 # Does `data$results` have the count columns, not just `id` and `horns`?
 has_counts <- function(data) {
   !is.null(data$results) && ncol(data$results) > 2L
+}
+
+# Do the results hold the horns index values? Not if they were read from disk
+# with `include = "stats_only"`, which leaves `results` empty.
+has_horns <- function(data) {
+  any(names(data$results) == "horns")
 }
 
 

@@ -45,11 +45,8 @@ plot_horns_frequency <- function(
 
   path <- data$directory$path
 
-  # Reduce the input to a tibble that only includes the horns values
-  data <- data$results["horns"]
-
   # Error if no "horns" column is present
-  if (is.null(data)) {
+  if (!has_horns(data)) {
     fn_name <- caller_fn_name()
 
     msg_reader_call <- paste0(
@@ -78,6 +75,9 @@ plot_horns_frequency <- function(
       msg_read
     )
   }
+
+  # Reduce the input to a tibble that only includes the horns values
+  data <- data$results["horns"]
 
   # Position labels: min label to the left, max label to the right. Add a small
   # horizontal offset from the line.

@@ -135,15 +135,15 @@ plot_frequency_bar <- function(
   # it up by the group's size: the number of samples whose horns index is the
   # min or max, with the same tolerance that closure-core uses for grouping.
   if (samples == "all" && technique != "DEMO") {
-    horns_all <- data_full$results$horns
-
-    if (is.null(horns_all)) {
+    if (!has_horns(data_full)) {
       lowtech <- tolower(technique)
       abort_in_export(
         "`samples = \"all\"` requires the horns index values in `results`.",
         "i" = "Read them with `{lowtech}_read(include = \"stats_and_horns\")`."
       )
     }
+
+    horns_all <- data_full$results$horns
 
     group_sizes <- c(
       horns_min = sum(abs(horns_all - min_max_values[1L]) < 1e-10),

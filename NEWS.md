@@ -8,6 +8,7 @@
 -   `modality_conclusion` can now be `NA`: no sample with that shape was found, but the search was partial (SPRITE, or CLOSURE with `stop_after`). Its columns now describe the shapes of individual samples rather than of per-value count ranges.
 -   In `closure_generate()` and `sprite_generate()`, `items` is now `items_averaged` and no longer has a default, as in scrutiny. It is the number of items averaged into each respondent's score, and its old name was mistaken for the number of scale points. With the default of 1, a mean of a multi-item scale was silently treated as a single item. Use `items_averaged = 1` for a single item. CLOSURE still requires `items_averaged = 1`.
 -   `inputs` has a new `items_averaged` column after `scale_max`. It is also part of the folder name when writing to disk, e.g., `CLOSURE-3_5-1_0-90-1-5-1-up_or_down-5`.
+-   `closure_read()` and `sprite_read()` now return the same read-only S7 object as `closure_generate()` and `sprite_generate()`, so results read from disk print the same way. This includes results of `closure_generate()` and `sprite_generate()` when writing to disk. With `include = "stats_only"`, `results` is an empty tibble instead of missing.
 -   Results written to disk use a new layout. Instead of sample.parquet and horns.parquet, a folder has counts.parquet, scale_values.parquet, and format.parquet, as well as the new modality files. Folders written by earlier versions of unsum can't be read anymore.
 
 ## New features
