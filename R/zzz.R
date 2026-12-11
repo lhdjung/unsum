@@ -17,11 +17,6 @@ rm(
   new_plot_fn_horns_frequency,
   new_read_only_setter,
 
-  # Build mode setters
-  use_debug,
-  use_release,
-  switch_build_mode,
-
   # Placeholder for possible future extensions
   last
 )

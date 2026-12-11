@@ -44,5 +44,6 @@ Main conclusions:
 ## Build notes
 - Branch: vendor-debug (for offline/vendored Rust builds)
 - Uses extendr (Rust integration), nanoparquet for Parquet I/O
-- tools/config.R controls debug vs release Rust build; use_debug()/use_release()
-  helpers in utils.R switch modes
+- tools/config.R makes a debug Rust build when DEBUG is set, as by
+  devtools::load_all(), and a release build otherwise; debug builds are
+  optimized too (see src/rust/Cargo.toml)
