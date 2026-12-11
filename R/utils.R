@@ -36,6 +36,17 @@ utils::globalVariables(c(
       envir = asNamespace("unsum")
     )
   }
+
+  # CRAN allows at most two threads during checks, but closure-core's thread
+  # pool (rayon) uses every core. So limit it to two under R CMD check, which
+  # sets `_R_CHECK_PACKAGE_NAME_` for the examples, tests, and vignettes. Rayon
+  # reads `RAYON_NUM_THREADS` when it first runs, which is after this point.
+  if (
+    Sys.getenv("_R_CHECK_PACKAGE_NAME_") != "" &&
+      Sys.getenv("RAYON_NUM_THREADS") == ""
+  ) {
+    Sys.setenv(RAYON_NUM_THREADS = "2")
+  }
 }
 
 # Enable usage of <S7_object>@name in package code
