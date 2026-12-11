@@ -360,7 +360,7 @@ dependencies = [
 [[package]]
 name = "closure-core"
 version = "1.0.0"
-source = "git+https://github.com/lhdjung/closure-core.git?branch=optimize#b83a0e0c10f34e4f52db0e905cf548b1702f558c"
+source = "git+https://github.com/lhdjung/closure-core.git?branch=optimize#f995d257d9c42c2a4b93f11e8e4282d9606f66e5"
 dependencies = [
  "arrow",
  "num",
