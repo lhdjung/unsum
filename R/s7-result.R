@@ -241,11 +241,22 @@ S7::method(print, ResultListFromMeanSdN) <- function(
       format_comma(nrow(x@frequency_dist)),
       " rows)"
     ),
-    results = paste0(
-      "count of each scale value in every sample, and horns indices (",
-      msg_samples_all,
-      " rows)"
-    )
+    # Results read from disk may hold only the horns indices, or nothing
+    results = if (has_counts(x)) {
+      paste0(
+        "count of each scale value in every sample, and horns indices (",
+        msg_samples_all,
+        " rows)"
+      )
+    } else if (has_horns(x)) {
+      paste0("horns indices of every sample (", msg_samples_all, " rows)")
+    } else {
+      paste0(
+        "samples once they are read from disk with `",
+        tolower(technique),
+        "_read(include = \"all\")`"
+      )
+    }
   )
 
   # The optional `show` argument in the explicit print method, like

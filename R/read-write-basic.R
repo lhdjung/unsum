@@ -322,19 +322,24 @@ read_basic <- function(
       x = c(list(id = as.double(seq_len(n_samples_all))), counts),
       nrow = n_samples_all
     )
-  } else if (include != "stats_only") {
+  } else if (include == "stats_only") {
+    # The S7 result object always has `results`, so samples that were not read
+    # are an empty tibble
+    out$results <- tibble::new_tibble(list(), nrow = 0L)
+  } else {
     cli::cli_abort("Internal error: invalid `include` variant \"{include}\"")
   }
 
-  # Add a record of the folder's path
-  out$directory <- tibble::new_tibble(
-    list(path = path),
-    nrow = 1L
-  )
+  # Build the same S7 result object as `closure_generate()` etc. do in memory.
+  # Its validator checks the reconstructed list.
+  .s7_constructing$active <- TRUE
+  on.exit(.s7_constructing$active <- FALSE, add = TRUE)
 
-  # Final check -- is the reconstructed list correct?
   tryCatch(
-    check_generator_output(out, technique, allow_empty = TRUE),
+    do.call(
+      switch(technique, CLOSURE = ClosureResult, SPRITE = SpriteResult),
+      out
+    ),
     error = function(e) {
       abort_in_export(
         "Something went wrong when reading from disk.",
@@ -343,8 +348,6 @@ read_basic <- function(
       )
     }
   )
-
-  out
 }
 
 
