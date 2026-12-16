@@ -16,11 +16,13 @@ warning. Three things cause this:
 After pushing closure-core, from the package root:
 
 ```sh
-# 1. Move the pin to the tip of closure-core's optimize branch
+# 1. Move the pin to the tip of closure-core's optimize branch. If this fails
+#    with "requires a lock file", a build cut short left src/.cargo behind,
+#    which points Cargo at the vendored crates; delete it first.
 (cd src/rust && cargo update -p closure-core)
 
 # 2. Re-vendor the crates from the new Cargo.lock
-Rscript -e 'rextendr::vendor_pkgs()'
+Rscript -e 'rextendr::vendor_crates()'
 
 # 3. Drop the stale build (rebuilding takes about 3 minutes) and force a compile
 rm -rf src/rust/target/debug
@@ -28,9 +30,6 @@ touch src/entrypoint.c
 
 # 4. Rebuild and test
 Rscript -e 'devtools::test()'
-
-# 5. devtools rewrites src/Makevars as a debug build; restore it
-git checkout -- src/Makevars
 ```
 
 Confirm that the new code really runs by checking a behaviour that changed
