@@ -1,3 +1,11 @@
+# unsum 0.3.1
+
+This is a patch release to fix issues in CRAN checks.
+
+-   `closure_generate()` now throws an error if `n` is less than 3. Previously, it returned pairs of values that did not generally match the reported mean and SD. Results for `n` of 3 or more were not affected.
+-   `sprite_generate()` now throws an error if `n` is less than 2.
+-   On macOS, bundled C code is now compiled for the same macOS version that R links against.
+
 # unsum 0.3.0
 
 This could easily be the first major version of unsum because it contains many new features, but also many breaking changes – you may need to adjust your code if you have used unsum before. However, it does not yet rise to the level where I can promise a stable API, so it is officially a minor release.
