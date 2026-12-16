@@ -178,7 +178,7 @@ underscores replace decimal periods. For example:</p>
 <span class="r-in"><span><span class="va">path_new_folder</span> <span class="op">&lt;-</span> <span class="fu">sprite_write</span><span class="op">(</span><span class="va">data</span>, path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All SPRITE files written to:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpxKQzsy/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpVacETj/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># In a later session, conveniently read the files</span></span></span>
 <span class="r-in"><span><span class="co"># back into R. This returns the original list,</span></span></span>
@@ -204,7 +204,7 @@ underscores replace decimal periods. For example:</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     mean uniform      sd     cv     mad    min median   max  range</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 0.089<span style="text-decoration: underline;">6</span>     0.5 0.007<span style="text-decoration: underline;">65</span> 0.085<span style="text-decoration: underline;">3</span> 0.006<span style="text-decoration: underline;">67</span> 0.075<span style="text-decoration: underline;">8</span> 0.088<span style="text-decoration: underline;">9</span>   0.1 0.024<span style="text-decoration: underline;">2</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> 0.089<span style="text-decoration: underline;">8</span>     0.5 0.007<span style="text-decoration: underline;">75</span> 0.086<span style="text-decoration: underline;">3</span> 0.006<span style="text-decoration: underline;">42</span> 0.075<span style="text-decoration: underline;">8</span> 0.093<span style="text-decoration: underline;">3</span>   0.1 0.024<span style="text-decoration: underline;">2</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 2 more variables: single_peak_ceiling &lt;dbl&gt;, beyond_single_peak &lt;lgl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $modality_counts</span>
@@ -283,10 +283,10 @@ underscores replace decimal periods. For example:</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    samples   value f_expected f_representative f_relative</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> all           1      0.927                1    0.020<span style="text-decoration: underline;">6</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> all           2     13.9                 14    0.308  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> all           3     28.3                 28    0.630  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> all           4      1.61                 2    0.035<span style="text-decoration: underline;">8</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> all           5      0.268                0    0.005<span style="text-decoration: underline;">96</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> all           2     13.8                 14    0.307  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> all           3     28.4                 28    0.631  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> all           4      1.56                 2    0.034<span style="text-decoration: underline;">7</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> all           5      0.293                0    0.006<span style="text-decoration: underline;">50</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> horns_min     1      1                    1    0.022<span style="text-decoration: underline;">2</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> horns_min     2     13                   13    0.289  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> horns_min     3     30                   30    0.667  </span>
@@ -318,7 +318,7 @@ underscores replace decimal periods. For example:</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 1</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   path                                                 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> /tmp/RtmpxKQzsy/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> /tmp/RtmpVacETj/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>

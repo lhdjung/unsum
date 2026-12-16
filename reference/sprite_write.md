@@ -133,7 +133,7 @@ data <- sprite_generate(
 path_new_folder <- sprite_write(data, path = tempdir())
 #> 
 #> ✔ All SPRITE files written to:
-#> /tmp/RtmpxKQzsy/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/
+#> /tmp/RtmpVacETj/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/
 
 # In a later session, conveniently read the files
 # back into R. This returns the original list,
@@ -159,7 +159,7 @@ sprite_read(path_new_folder)
 #> # A tibble: 1 × 11
 #>     mean uniform      sd     cv     mad    min median   max  range
 #>    <dbl>   <dbl>   <dbl>  <dbl>   <dbl>  <dbl>  <dbl> <dbl>  <dbl>
-#> 1 0.0896     0.5 0.00765 0.0853 0.00667 0.0758 0.0889   0.1 0.0242
+#> 1 0.0898     0.5 0.00775 0.0863 0.00642 0.0758 0.0933   0.1 0.0242
 #> # ℹ 2 more variables: single_peak_ceiling <dbl>, beyond_single_peak <lgl>
 #> 
 #> $modality_counts
@@ -238,10 +238,10 @@ sprite_read(path_new_folder)
 #>    samples   value f_expected f_representative f_relative
 #>    <chr>     <dbl>      <dbl>            <dbl>      <dbl>
 #>  1 all           1      0.927                1    0.0206 
-#>  2 all           2     13.9                 14    0.308  
-#>  3 all           3     28.3                 28    0.630  
-#>  4 all           4      1.61                 2    0.0358 
-#>  5 all           5      0.268                0    0.00596
+#>  2 all           2     13.8                 14    0.307  
+#>  3 all           3     28.4                 28    0.631  
+#>  4 all           4      1.56                 2    0.0347 
+#>  5 all           5      0.293                0    0.00650
 #>  6 horns_min     1      1                    1    0.0222 
 #>  7 horns_min     2     13                   13    0.289  
 #>  8 horns_min     3     30                   30    0.667  
@@ -273,6 +273,6 @@ sprite_read(path_new_folder)
 #> # A tibble: 1 × 1
 #>   path                                                 
 #>   <chr>                                                
-#> 1 /tmp/RtmpxKQzsy/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/
+#> 1 /tmp/RtmpVacETj/SPRITE-2_7-0_6-45-1-5-1-up_or_down-5/
 #> 
 ```
