@@ -121,46 +121,34 @@ if (plot_bar_both && !is_empty(subset) && !is_empty(superset)) {
 }
 
 
-endpoint <- 5
-
-inputs_random_closure <- list(
-  mean = 1 |>
-    runif(min = 1, max = endpoint) |>
-    round(1) |>
-    as.character(),
-
-  sd = 1 |>
-    rnorm(mean = 0.8, sd = 0.5) |>
-    round(1) |>
-    max(0) |>
-    as.character(),
-
-  n = 1 |>
-    rnorm(mean = 25, sd = 10) |>
-    round(),
-
+# Fixed inputs with only 7 CLOSURE samples, so SPRITE finds fewer than
+# `stop_after`. They used to be random, which made the tests fail by chance.
+inputs_few_closure <- list(
+  mean = "2.5",
+  sd = "1.1",
+  n = 14,
   scale_min = 1,
-  scale_max = endpoint
+  scale_max = 5
 )
 
-inputs_random_sprite <- c(inputs_random_closure, stop_after = 100)
+inputs_few_sprite <- c(inputs_few_closure, stop_after = 100)
 
 # Splice as above
-subset <- rlang::inject(sprite_generate(!!!inputs_random_sprite))
-superset <- rlang::inject(closure_generate(!!!inputs_random_closure))
+subset <- rlang::inject(sprite_generate(!!!inputs_few_sprite))
+superset <- rlang::inject(closure_generate(!!!inputs_few_closure))
 
 # fmt: skip
-test_that("The subset/superset example data have the right shape (random input)", {
-  subset |> check_generator_output("SPRITE", allow_empty = TRUE) |> expect_no_error()
-  superset |> check_generator_output("CLOSURE", allow_empty = TRUE) |> expect_no_error()
+test_that("The subset/superset example data have the right shape (few samples)", {
+  subset |> check_generator_output("SPRITE") |> expect_no_error()
+  superset |> check_generator_output("CLOSURE") |> expect_no_error()
 })
 
-test_that("The subset/superset example data recompute correctly (random input)", {
+test_that("The subset/superset example data recompute correctly (few samples)", {
   subset |> count_wrong_stats() |> any_wrong_stats() |> expect_false()
   superset |> count_wrong_stats() |> any_wrong_stats() |> expect_false()
 })
 
-test_that("SPRITE results are a subset of CLOSURE results (random input)", {
+test_that("SPRITE results are a subset of CLOSURE results (few samples)", {
   subset |> is_contained_in(superset) |> expect_true()
 })
 
@@ -168,3 +156,14 @@ if (plot_bar_both && !is_empty(subset) && !is_empty(superset)) {
   subset |> sprite_plot_bar() |> print()
   superset |> closure_plot_bar() |> print()
 }
+
+
+test_that("Too small `n` is an error instead of returning wrong samples", {
+  expect_error(closure_generate("4.7", "0", 1, 1, 5), "at least 3")
+  expect_error(closure_generate("2.5", "0.1", 2, 1, 5), "at least 3")
+  expect_error(sprite_generate("4.7", "0", 1, 1, 5), "at least 2")
+
+  # The smallest `n` that CLOSURE accepts: 2, 3, 4 and nothing else
+  data <- closure_generate("3.0", "1.0", 3, 1, 5)
+  expect_equal(lapply(data$results$sample, sort), list(2:4))
+})

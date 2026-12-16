@@ -71,6 +71,17 @@ generate_from_mean_sd_n <- function(
     )
   }
 
+  # A sample SD needs at least two values. CLOSURE needs three: its search starts
+  # from pairs of values and returns them without checking their mean and SD if
+  # there is nothing left to add.
+  n_min <- if (technique == "CLOSURE") 3 else 2
+  if (n < n_min) {
+    abort_in_export(
+      "`n` must be at least {n_min} when using {technique}.",
+      "x" = "`n` is {.val {n}}."
+    )
+  }
+
   # SPRITE-specific validation
   if (technique == "SPRITE") {
     # Prevent overflow crashes - SPRITE with items > 1 is prone to overflow
