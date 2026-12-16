@@ -96,6 +96,22 @@ test_that("`closure_count_all()` errors instead of returning error text", {
 })
 
 
+test_that("the generators reject `n = 1`, and CLOSURE is right for `n = 2`", {
+  # Until 0.3.0, CLOSURE returned pairs of values without checking their mean
+  # and SD. This made a CRAN check fail when a test drew `n = 1` at random.
+  expect_error(closure_generate("4.7", "0", 1, 1, 5, items_averaged = 1), "n must be at least 2")
+  expect_error(sprite_generate("4.7", "0", 1, 1, 5, items_averaged = 1), "n must be at least 2")
+
+  data <- closure_generate("4.5", "0.7", 2, 1, 5, items_averaged = 1)
+  expect_equal(results_samples(data), list(4:5))
+  expect_warning(
+    data <- closure_generate("2.5", "0.1", 2, 1, 5, items_averaged = 1),
+    "CLOSURE found no samples"
+  )
+  expect_true(is_empty(data))
+})
+
+
 test_that("non-numeric `mean` or `sd` strings get a clear error", {
   expect_error(closure_generate("abc", "1.0", 10, 1, 5, items_averaged = 1), "`mean` must be a number")
   expect_error(closure_generate("3.0", "", 10, 1, 5, items_averaged = 1), "`sd` must be a number")

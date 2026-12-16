@@ -42,10 +42,19 @@
 -   `closure_plot_bar()` and `sprite_plot_bar()` with `samples = "all"` now show the total count across all samples of each group, as documented. Previously, they showed the average sample's counts. With `samples = "all"`, the default overlay is now dropped instead of throwing an error.
 -   `facet_labels_parens = NULL` and `facet_labels = NULL` in the bar plot functions now remove the parentheses (or the whole label) instead of leaving `(** = 0.66)` behind.
 -   `closure_generate()`, `sprite_generate()`, and `closure_count_all()` give a clear error on a one-point scale (`scale_min == scale_max`): a single scale value leaves only one possible sample, whose shape analysis contradicts itself. `horns()` and `horns_rescaled()` no longer fail there and return `0`, like closure-core.
+-   `closure_generate()` now works with `n = 2`. This was an error in 0.3.1, and earlier versions returned pairs of values that did not generally match the reported mean and SD.
 -   `closure_count_all()` now throws an error for invalid input, such as `n = 1`, instead of returning the error message as a string.
 -   Non-numeric strings for `mean` or `sd` now get a clear error message.
 -   `stop_after` must now be at least 1. With `0`, no samples were found, and the warning falsely claimed the summary statistics were inconsistent.
 -   `closure_read()` and `sprite_read()` now accept paths with backslashes on Windows.
+
+# unsum 0.3.1
+
+This is a patch release to fix issues in CRAN checks.
+
+-   `closure_generate()` now throws an error if `n` is less than 3. Previously, it returned pairs of values that did not generally match the reported mean and SD. Results for `n` of 3 or more were not affected.
+-   `sprite_generate()` now throws an error if `n` is less than 2.
+-   On macOS, bundled C code is now compiled for the same macOS version that R links against.
 
 # unsum 0.3.0
 
